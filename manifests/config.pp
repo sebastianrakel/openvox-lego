@@ -38,11 +38,21 @@ class lego::config (
     }
   }
 
-  exec { 'lego run':
-    command     => "/usr/bin/lego --config ${config_file_path}",
-    path        => $facts['path'],
-    provider    => 'shell',
-    refreshonly => true,
-    subscribe   => File[$config_file_path],
+  if ($facts['os']['family'] == 'windows') {
+    exec { 'lego run':
+      command     => "& \"${lego::install_path}/lego-${lego::version}/lego.exe\" --config ${config_file_path}",
+      path        => $facts['path'],
+      provider    => 'powershell',
+      refreshonly => true,
+      subscribe   => File[$config_file_path],
+    }
+  } else {
+    exec { 'lego run':
+      command     => "${lego::install_path}/lego-${lego::version}/lego --config ${config_file_path}",
+      path        => $facts['path'],
+      provider    => 'shell',
+      refreshonly => true,
+      subscribe   => File[$config_file_path],
+    }
   }
 }

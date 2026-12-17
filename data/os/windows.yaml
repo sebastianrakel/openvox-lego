@@ -1,0 +1,5 @@
+---
+lego::config_dir: 'C:/ProgramData/lego'
+lego::secrets_dir: 'C:/ProgramData/lego/secrets.d'
+lego::install_path: 'C:/Program Files/lego'
+lego::renew_provider: 'scheduled_task'

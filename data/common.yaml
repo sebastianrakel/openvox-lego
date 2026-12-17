@@ -1,1 +1,4 @@
---- {}
+---
+lego::config_dir: '/etc/lego'
+lego::secrets_dir: '/etc/lego/secrets.d'
+lego::install_path: '/opt/lego'

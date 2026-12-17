@@ -5,7 +5,24 @@
   "license": "Apache-2.0",
   "summary": "Installs and Manages Lego and SSL Certificates",
   "source": "https://github.com/sebastianrakel/openvox-lego",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "puppetlabs/stdlib",
+      "version_requirement": ">= 9.0.0 < 10.0.0"
+    },
+    {
+      "name": "puppet/systemd",
+      "version_requirement": ">= 6.0.0 < 9.0.0"
+    },
+    {
+      "name": "puppet/archive",
+      "version_requirement": ">= 7.0.0 < 9.0.0"
+    },
+    {
+      "name": "puppetlabs/scheduled_task",
+      "version_requirement": ">= 3.0.0 < 5.0.0"
+    }
+  ],
   "requirements": [
     {
       "name": "openvox",
